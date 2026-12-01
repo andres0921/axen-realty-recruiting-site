@@ -428,7 +428,7 @@ function CommissionSection({ calendlyUrl, trackEvent }) {
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-500">Commission plans</p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-            Two Commission Plans. One Goal — Your Growth.
+            Two Commission Plans. One Goal: Your Growth.
           </h2>
           <p className="mt-5 text-lg leading-8 text-slate-600">
             Choose the structure that fits how you want to build your business.

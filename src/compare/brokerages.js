@@ -71,7 +71,7 @@ export const competitors = {
     },
     excludes: "Excludes the one-time $149 startup fee.",
     sources: [
-      ["eXp Realty — Income (fees, split, cap)", "https://www.exprealty.com/income"],
+      ["eXp Realty: Income (fees, split, cap)", "https://www.exprealty.com/income"],
       ["Post-cap fee as reported by EvenInsight", "https://eveninsight.com/exp-realty-review/"],
     ],
     pitch:
@@ -108,11 +108,11 @@ export const competitors = {
     excludes:
       "Uses the higher reported $900 annual fee; Real doesn't publish a full fee schedule, so confirm current numbers with them.",
     sources: [
-      ["Houston Properties Team — Real cost to join (Sept 2026)", "https://join.houstonproperties.com/real/cost-to-join/"],
-      ["Pass and Earn — Real commission split", "https://passandearn.com/commission-splits/real-brokerage/"],
+      ["Houston Properties Team: Real cost to join (Sept 2026)", "https://join.houstonproperties.com/real/cost-to-join/"],
+      ["Pass and Earn: Real commission split", "https://passandearn.com/commission-splits/real-brokerage/"],
     ],
     pitch:
-      "Real and AXEN are both modern, cloud-based models with revenue share. The biggest difference is the starting point: at Real you keep 85% until you've paid $12,000. At AXEN you keep 100% from day one, your transaction coordinator and E&O are built into the per-deal fee, and the Growth Plan caps at $6,000. One honest note: at higher volume, AXEN's Elite Plan can cost more than Real in fees — the calculator below shows exactly where.",
+      "Real and AXEN are both modern, cloud-based models with revenue share. The biggest difference is the starting point: at Real you keep 85% until you've paid $12,000. At AXEN you keep 100% from day one, your transaction coordinator and E&O are built into the per-deal fee, and the Growth Plan caps at $6,000. One honest note: at higher volume, AXEN's Elite Plan can cost more than Real in fees. The calculator below shows exactly where.",
   },
   kw: {
     slug: "keller-williams",
@@ -122,7 +122,7 @@ export const competitors = {
     facts: [
       ["Commission split", "Typically 64/30/6 (you / market center / KW royalty)"],
       ["Royalty", "6% of gross, capped at $3,000 per year"],
-      ["Market center cap", "Set by each office — not published"],
+      ["Market center cap", "Set by each office, not published"],
       ["Office fees", "Desk, tech, and transaction fees vary by office"],
       ["E&O", "Required; cost varies by office and state"],
       ["Profit share", "Based on agents you help bring in, 7 levels"],
@@ -141,9 +141,9 @@ export const competitors = {
       return total;
     },
     excludes:
-      "Your office's cap and fees vary — enter yours above. Excludes E&O and any per-deal office fees.",
+      "Your office's cap and fees vary, so enter yours above. Excludes E&O and any per-deal office fees.",
     sources: [
-      ["Clever — Keller Williams commission model (Sept 2026)", "https://listwithclever.com/real-estate-blog/keller-williams-commission-model/"],
+      ["Clever: Keller Williams commission model (Sept 2026)", "https://listwithclever.com/real-estate-blog/keller-williams-commission-model/"],
     ],
     pitch:
       "Keller Williams is known for training and local offices, but the cost structure is layered: a split with your market center, a separate royalty to KW, and office fees that vary from one market center to the next. AXEN keeps it simple: 100% commission, one per-deal fee that includes your transaction coordinator and E&O, and a published cap.",
