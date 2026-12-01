@@ -449,7 +449,7 @@ function CommissionSection({ calendlyUrl, trackEvent }) {
           ))}
         </dl>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-5xl items-stretch gap-5 md:grid-cols-2 md:gap-6">
           {plans.map((plan) => (
             <HoverPlanCard
               key={plan.name}
@@ -502,81 +502,75 @@ function HoverPlanCard({ plan, isActive, onToggle, trackEvent }) {
   return (
     <div
       onMouseEnter={() => {
-      setIsHovered(true);
-      trackEvent("commission_card_hovered", { plan: plan.name, method: "hover" });
-    }}
+        setIsHovered(true);
+        trackEvent("commission_card_hovered", { plan: plan.name, method: "hover" });
+      }}
       onMouseLeave={() => setIsHovered(false)}
       onClick={onToggle}
       onFocus={() => setIsHovered(true)}
       onBlur={() => setIsHovered(false)}
       tabIndex={0}
-      className={`group relative w-full max-w-xs md:max-w-sm lg:max-w-md mx-auto aspect-square cursor-pointer overflow-hidden rounded-2xl border p-6 text-center transition-all duration-500 ${
+      className={`group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[1.75rem] border p-6 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 sm:p-8 ${
         plan.featured
-          ? "border-slate-900 bg-slate-900 text-white"
-          : "border-slate-200 bg-slate-100 text-slate-900"
+          ? "border-slate-800 bg-slate-950 text-white"
+          : "border-slate-200 bg-white text-slate-900"
+      } ${
+        isRevealed
+          ? "-translate-y-0.5 shadow-xl"
+          : plan.featured
+            ? "shadow-[0_22px_50px_-28px_rgba(15,23,42,0.85)]"
+            : "shadow-sm"
       }`}
     >
       <div
-        className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ${
-          isRevealed ? "opacity-100" : "opacity-0"
-        } ${
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 ${
           plan.featured
-            ? "bg-[linear-gradient(135deg,rgba(255,255,255,0.14)_0%,rgba(255,255,255,0.03)_38%,rgba(255,255,255,0)_62%)]"
-            : "bg-[linear-gradient(135deg,rgba(15,23,42,0.08)_0%,rgba(15,23,42,0.02)_38%,rgba(15,23,42,0)_62%)]"
+            ? "bg-[radial-gradient(85%_65%_at_100%_0%,rgba(255,255,255,0.16),transparent_58%)]"
+            : "bg-[radial-gradient(85%_65%_at_100%_0%,rgba(15,23,42,0.05),transparent_55%)]"
         }`}
       />
 
-      <div
-        className={`pointer-events-none absolute inset-y-0 left-0 w-full -translate-x-full transition-transform duration-700 ease-out ${
-          isRevealed ? "translate-x-full" : "translate-x-[-120%]"
-        } ${
-          plan.featured
-            ? "bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.12)_45%,rgba(255,255,255,0.22)_50%,rgba(255,255,255,0.12)_55%,transparent_100%)]"
-            : "bg-[linear-gradient(90deg,transparent_0%,rgba(15,23,42,0.05)_45%,rgba(15,23,42,0.11)_50%,rgba(15,23,42,0.05)_55%,transparent_100%)]"
-        }`}
-      />
-
-      <div
-        className={`absolute inset-0 flex items-center justify-center transition-all duration-500 ${
-          isRevealed ? "-translate-y-4 opacity-0" : "translate-y-0 opacity-100"
-        }`}
-      >
-        <div>
-          <h3 className="text-xl md:text-2xl lg:text-3xl font-semibold tracking-wide">{plan.name}</h3>
-          {plan.featured && (
-            <p className="mt-2 text-xs uppercase tracking-[0.3em] text-white/60">Premium option</p>
-          )}
-        </div>
+      <div className="relative flex min-h-8 flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <p className={`text-xs font-semibold uppercase tracking-[0.3em] ${plan.featured ? "text-white/60" : "text-slate-500"}`}>
+          Commission
+        </p>
+        {plan.featured && (
+          <p className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
+            Premium option
+          </p>
+        )}
       </div>
 
-      <div
-        className={`absolute inset-0 flex flex-col justify-center p-6 text-left transition-all duration-500 ${
-          isRevealed ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-        }`}
-      >
-        <div className="text-xs uppercase tracking-[0.3em] opacity-70">Commission</div>
-        <div className="mt-3 text-xl md:text-2xl font-semibold">{plan.fee}</div>
-        <div className="mt-1 text-xs uppercase tracking-[0.2em] opacity-70">{plan.cap}</div>
+      <h3 className="relative mt-5 text-xl font-semibold tracking-tight sm:text-2xl">{plan.name}</h3>
+      <p className="relative mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{plan.fee}</p>
+      <p className={`relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] ${plan.featured ? "text-white/60" : "text-slate-500"}`}>
+        {plan.cap}
+      </p>
 
-        <ul className="mt-4 space-y-2 text-sm">
-          {plan.perks.slice(0, 3).map((perk, index) => (
-            <li
-              key={perk}
-              className={`flex gap-2 transition-all duration-500 ${
-                isRevealed ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+      <ul className={`relative mt-6 space-y-3 border-t pt-6 text-sm leading-6 ${plan.featured ? "border-white/10" : "border-slate-200"}`}>
+        {plan.perks.slice(0, 3).map((perk) => (
+          <li key={perk} className="flex items-start gap-3">
+            <span
+              aria-hidden="true"
+              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                plan.featured ? "bg-white text-slate-950" : "bg-slate-900 text-white"
               }`}
-              style={{ transitionDelay: `${120 + index * 70}ms` }}
             >
-              <span
-                className={`mt-2 h-1.5 w-1.5 rounded-full ${
-                  plan.featured ? "bg-white" : "bg-slate-900"
-                }`}
-              />
-              <span className={plan.featured ? "text-slate-200" : "text-slate-700"}>{perk}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+              <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none">
+                <path
+                  d="M3.5 8.25 6.5 11.25 12.5 4.75"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <span className={plan.featured ? "text-slate-200" : "text-slate-600"}>{perk}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
