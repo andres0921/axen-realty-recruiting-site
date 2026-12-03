@@ -125,7 +125,7 @@ export function AiCompare() {
 
         {status === "loading" && (
           <p className="mt-6 text-sm text-slate-600" aria-live="polite">
-            Looking up current fees from public sources — hang tight…
+            Looking up current fees from public sources. Hang tight…
           </p>
         )}
         {status === "error" && (
@@ -134,7 +134,7 @@ export function AiCompare() {
 
         {status === "done" && data && !data.found && (
           <p className="mt-6 text-slate-700" aria-live="polite">
-            We couldn't find a published fee structure for that brokerage. That's common for independent offices —
+            We couldn't find a published fee structure for that brokerage. That's common for independent offices:
             the fastest way to compare is a quick conversation with Andres.
           </p>
         )}
@@ -161,8 +161,8 @@ export function AiCompare() {
                 <table className="mt-4 w-full text-left text-sm">
                   <tbody>
                     {[
-                      ["AXEN — Growth Plan", axenCost("growth", n)],
-                      ["AXEN — Elite Plan", axenCost("elite", n)],
+                      ["AXEN: Growth Plan", axenCost("growth", n)],
+                      ["AXEN: Elite Plan", axenCost("elite", n)],
                       [data.name, researchedCost(data, n, g)],
                     ].map(([name, fees]) => (
                       <tr key={name} className="border-t border-slate-100">
@@ -195,7 +195,7 @@ export function AiCompare() {
             <p className="mt-4 text-xs leading-5 text-slate-500">
               AI-generated estimate from publicly available sources, researched{" "}
               {new Date(data.researchedAt).toLocaleDateString("en-US", { month: "long", year: "numeric" })}. It may be
-              incomplete or out of date and isn't a statement by that brokerage — confirm current terms directly before
+              incomplete or out of date and isn't a statement by that brokerage, so confirm current terms directly before
               making a decision. AXEN Realty is not affiliated with {data.name}.
             </p>
           </div>

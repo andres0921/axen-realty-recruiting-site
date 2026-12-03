@@ -12,8 +12,8 @@ const usd = new Intl.NumberFormat("en-US", {
 
 export function hubRows() {
   return [
-    { name: "AXEN — Growth Plan", fees: axenCost("growth", SCENARIO.deals), axen: true },
-    { name: "AXEN — Elite Plan", fees: axenCost("elite", SCENARIO.deals), axen: true },
+    { name: "AXEN: Growth Plan", fees: axenCost("growth", SCENARIO.deals), axen: true },
+    { name: "AXEN: Elite Plan", fees: axenCost("elite", SCENARIO.deals), axen: true },
     ...competitorList.map((c) => ({
       name: c.name,
       fees: Math.round(c.cost(SCENARIO.deals, SCENARIO.gci)),
@@ -32,7 +32,7 @@ export function CompareHub() {
           Compare real estate brokerages: what you actually pay
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-          Splits, caps, monthly fees, per-deal fees — every brokerage stacks them differently, which makes it hard to
+          Splits, caps, monthly fees, per-deal fees: every brokerage stacks them differently, which makes it hard to
           compare. Here's an honest, side-by-side look at AXEN Realty and the brokerages agents ask about most, using
           real numbers. Where another brokerage costs less on fees, we'll show you that too.
         </p>
@@ -114,7 +114,7 @@ export function CompareHub() {
         <div className="rounded-[2rem] bg-slate-950 px-6 py-12 text-center text-white sm:px-12">
           <h2 className="text-3xl font-semibold tracking-tight">Not sure which model fits you?</h2>
           <p className="mx-auto mt-4 max-w-2xl text-slate-300">
-            Bring your real numbers. Andres will give you the honest version — even if the answer is to stay where you are.
+            Bring your real numbers. Andres will give you the honest version, even if the answer is to stay where you are.
           </p>
           <div className="mt-8"><CtaButton cta="compare_hub_footer" light /></div>
         </div>
@@ -123,7 +123,7 @@ export function CompareHub() {
       <section className="mx-auto max-w-6xl px-4 py-6 text-xs leading-6 text-slate-500 sm:px-6 lg:px-8">
         <p>
           Based on publicly available information as of {ASOF}; sources are listed on each comparison page. Brokerages
-          change their plans, and fees can vary by office, team, and state — confirm current terms directly. AXEN Realty
+          change their plans, and fees can vary by office, team, and state, so confirm current terms directly. AXEN Realty
           is not affiliated with the other brokerages named, whose names are trademarks of their respective owners.
         </p>
       </section>

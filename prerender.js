@@ -38,7 +38,7 @@ function head(route) {
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="AXEN Realty — 100% commission brokerage" />`,
+    `<meta property="og:image:alt" content="AXEN Realty: 100% commission brokerage" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(route.title)}" />`,

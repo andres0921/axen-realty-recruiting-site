@@ -11,7 +11,7 @@ const usd = new Intl.NumberFormat("en-US", {
 
 export const axenFacts = [
   ["Commission split", "100% to you, from your first deal"],
-  ["Monthly fee", "$50 — no annual fee"],
+  ["Monthly fee", "$50, no annual fee"],
   ["Per-deal fee", "$295 every deal, including your own transaction coordinator and E&O"],
   ["Plan fee until cap", "Growth: $500 per deal, capped at $6,000 · Elite: $1,000 per deal, capped at $12,000"],
   ["Included", "Your own transaction coordinator, E&O, Lofty CRM, and live support"],
@@ -21,9 +21,9 @@ export const axenFacts = [
 
 const included = [
   ["Your own transaction coordinator", "Built into the $295 per-deal fee, so deals keep moving from contract to close without you paying a TC on the side."],
-  ["E&O insurance", "Also included in the per-deal fee — no separate risk-management charge."],
+  ["E&O insurance", "Also included in the per-deal fee, with no separate risk-management charge."],
   ["Lofty CRM", "An industry-leading CRM to manage your database, follow-up, and pipeline."],
-  ["Live support", "Real people to help when you need it — not just a help center."],
+  ["Live support", "Real people to help when you need it, not just a help center."],
   ["Lead generation", "Opportunities and systems that help you consistently find new clients."],
   ["Marketing tools", "Resources to promote listings, grow your personal brand, and stay visible."],
 ];
@@ -45,8 +45,8 @@ export function compareFaqs(c) {
     {
       q: `Is AXEN cheaper than ${c.name}?`,
       a: cheaper
-        ? `For an agent closing ${SCENARIO.deals} deals a year at about ${usd.format(SCENARIO.gci)} commission each, AXEN's Growth Plan comes to about ${usd.format(growth)} in yearly fees versus about ${usd.format(theirs)} at ${c.name}, based on published and reported fees as of ${ASOF}. Your numbers depend on your volume — use the calculator on this page to run yours.`
-        : `On fees alone, ${c.name} can come out lower: for ${SCENARIO.deals} deals a year at about ${usd.format(SCENARIO.gci)} commission each, it's about ${usd.format(theirs)} versus about ${usd.format(growth)} on AXEN's Growth Plan, based on published and reported fees as of ${ASOF}. AXEN's per-deal fee includes your own transaction coordinator and E&O, so compare what's included, not just the fee — and run your own numbers in the calculator.`,
+        ? `For an agent closing ${SCENARIO.deals} deals a year at about ${usd.format(SCENARIO.gci)} commission each, AXEN's Growth Plan comes to about ${usd.format(growth)} in yearly fees versus about ${usd.format(theirs)} at ${c.name}, based on published and reported fees as of ${ASOF}. Your numbers depend on your volume, so use the calculator on this page to run yours.`
+        : `On fees alone, ${c.name} can come out lower: for ${SCENARIO.deals} deals a year at about ${usd.format(SCENARIO.gci)} commission each, it's about ${usd.format(theirs)} versus about ${usd.format(growth)} on AXEN's Growth Plan, based on published and reported fees as of ${ASOF}. AXEN's per-deal fee includes your own transaction coordinator and E&O, so compare what's included, not just the fee, and run your own numbers in the calculator.`,
     },
     {
       q: "What does AXEN's $295 per-deal fee include?",
@@ -54,7 +54,7 @@ export function compareFaqs(c) {
     },
     {
       q: `What happens to my listings and pending deals if I leave ${c.name}?`,
-      a: "In Texas, listing agreements are with your sponsoring broker, so how listings and pending deals transfer depends on your current brokerage's policies. Timing matters — Andres will walk through your active business and plan the move around it so nothing falls through the cracks.",
+      a: "In Texas, listing agreements are with your sponsoring broker, so how listings and pending deals transfer depends on your current brokerage's policies. Timing matters. Andres will walk through your active business and plan the move around it so nothing falls through the cracks.",
     },
     {
       q: "Is AXEN only in Texas?",
@@ -146,7 +146,7 @@ export function ComparePage({ competitor: c }) {
           <h2 className="text-3xl font-semibold tracking-tight">Want a straight answer for your business?</h2>
           <p className="mx-auto mt-4 max-w-2xl text-slate-300">
             Andres has made the move himself. Bring your real numbers and he'll walk through whether AXEN actually makes
-            sense for you — no pressure either way.
+            sense for you, with no pressure either way.
           </p>
           <div className="mt-8"><CtaButton cta={`compare_${c.slug}_footer`} light /></div>
         </div>
@@ -163,7 +163,7 @@ export function ComparePage({ competitor: c }) {
         </ul>
         <p className="mt-3">
           Comparison based on publicly available information as of {ASOF}. Brokerages change their plans, and fees can
-          vary by office, team, and state — confirm current terms directly before making a decision. AXEN Realty is not
+          vary by office, team, and state, so confirm current terms directly before making a decision. AXEN Realty is not
           affiliated with {c.name}. {c.name} is a trademark of its respective owner.
         </p>
       </section>

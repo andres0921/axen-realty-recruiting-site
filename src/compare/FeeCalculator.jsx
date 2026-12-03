@@ -43,8 +43,8 @@ export function FeeCalculator({ competitor }) {
   const gross = n * g;
 
   const rows = [
-    { name: "AXEN — Growth Plan", fees: axenCost("growth", n), axen: true },
-    { name: "AXEN — Elite Plan", fees: axenCost("elite", n), axen: true },
+    { name: "AXEN: Growth Plan", fees: axenCost("growth", n), axen: true },
+    { name: "AXEN: Elite Plan", fees: axenCost("elite", n), axen: true },
     {
       name: competitor.name,
       fees: Math.round(
@@ -75,7 +75,7 @@ export function FeeCalculator({ competitor }) {
               prefix="$"
               value={officeCap}
               onChange={setOfficeCap}
-              hint="Varies by market center — ask yours"
+              hint="Varies by market center, so ask yours"
             />
             <NumberField
               label="Monthly office fees"
