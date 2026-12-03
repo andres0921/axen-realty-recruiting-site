@@ -1,4 +1,6 @@
 import AxenRealtyRecruitingPage from "./App";
+import BookedPage from "./Booked";
+import { BOOKED_PATH } from "./calendly";
 import { CompareHub } from "./compare/CompareHub";
 import { ComparePage, compareFaqs } from "./compare/ComparePage";
 import { ASOF, competitorList } from "./compare/brokerages";
@@ -124,6 +126,18 @@ for (const c of competitorList) {
     ],
   });
 }
+
+// Off-site Calendly bookings redirect here and record booked_call once.
+// Not linked in the nav. Calendly setup is documented in src/Booked.jsx.
+routes.push({
+  path: BOOKED_PATH,
+  file: "booked.html",
+  title: "You're booked | Level Up with AXEN",
+  description: "Your call with Andres is booked. Calendly will email you a confirmation with the details.",
+  Component: BookedPage,
+  sitemap: false,
+  robots: "noindex, nofollow",
+});
 
 // Ad sitelink URLs: same page as "/", opened at a section.
 for (const s of sectionPages) {
