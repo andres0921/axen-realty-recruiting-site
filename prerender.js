@@ -55,9 +55,15 @@ function head(route) {
 for (const route of routes) {
   const out = path.join(dist, route.file);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  const html = template
+  let html = template
     .replace("<!--head-->", head(route))
     .replace("<!--app-html-->", render(route));
+  if (route.robots) {
+    html = html.replace(
+      '<meta name="robots" content="index, follow" />',
+      `<meta name="robots" content="${esc(route.robots)}" />`
+    );
+  }
   fs.writeFileSync(out, html);
   console.log(`prerender: ${route.path} -> dist/${route.file}`);
 }
